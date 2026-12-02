@@ -1,0 +1,5 @@
+{
+  "name": "claude-surfers",
+  "owner": { "name": "KiyoniX" },
+  "plugins": [{ "name": "rail-rush", "source": "./" }]
+}

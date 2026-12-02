@@ -1,0 +1,6 @@
+{
+  "name": "rail-rush",
+  "version": "0.1.0",
+  "description": "Mini endless runner à 3 voies, jouable dans un panneau (/rush pour l'afficher ou le masquer)",
+  "types": "./types/index.d.ts"
+}
