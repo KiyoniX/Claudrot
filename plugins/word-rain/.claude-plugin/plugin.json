@@ -1,0 +1,6 @@
+{
+  "name": "word-rain",
+  "version": "0.1.0",
+  "description": "Pluie de mots : tape les mots-clés du langage choisi avant qu'ils touchent le sol (/rain)",
+  "types": "./types/index.d.ts"
+}
