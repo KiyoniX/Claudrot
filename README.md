@@ -1,28 +1,37 @@
-# Rail Rush : un mini runner pour Claude Code
+# Claudrot : des mini-jeux dans Claude Code
 
-Un petit jeu de course sans fin à 3 voies, jouable dans un panneau de Claude Code pendant que Claude bosse. Esquive les trains, saute les barrières, glisse sous les poutres et ramasse des pièces. La vitesse augmente au fil de la partie.
+Des petits jeux jouables dans un panneau de Claude Code, pendant que Claude bosse. Chacun s'installe à part.
+
+| Jeu | Commande | Principe |
+|---|---|---|
+| Rail Rush | `/rush` | runner sans fin à 3 voies : esquive, saute, glisse |
+| Beat Lanes | `/beat` | jeu de rythme à 4 voies : tape les flèches sur la ligne |
 
 ## Installation
 
 Dans un terminal, à l'invite de Claude Code :
 
 ```
-/plugin install rail-rush --marketplace KiyoniX/Claude_Surfers
+/plugin install rail-rush --marketplace KiyoniX/Claudrot
+/plugin install beat-lanes --marketplace KiyoniX/Claudrot
 ```
 
-Réponds `y` pour ajouter le marketplace, puis valide la portée (user) avec Entrée.
+La première fois, réponds `y` pour ajouter le marketplace, puis valide la portée (user) avec Entrée.
 
 Depuis un shell :
 
 ```
-claude plugin install rail-rush --marketplace KiyoniX/Claude_Surfers
+claude plugin install rail-rush --marketplace KiyoniX/Claudrot
+claude plugin install beat-lanes --marketplace KiyoniX/Claudrot
 ```
 
-Dans l'appli desktop, où `/plugin` ne marche pas : clique sur + à côté de la zone de saisie, puis Plugins, Add marketplace avec `KiyoniX/Claude_Surfers`, puis Add plugin.
+Dans l'appli desktop, où `/plugin` ne marche pas : clique sur + à côté de la zone de saisie, puis Plugins, Add marketplace avec `KiyoniX/Claudrot`, puis Add plugin.
 
-## Jouer
+Si les touches ne répondent pas dans un jeu, clique sur son panneau (ou `ctrl+x tab`) pour lui donner le clavier. `Échap` ferme le panneau.
 
-Tape `/rush` pour ouvrir ou fermer le panneau, puis Espace pour lancer une partie.
+## Rail Rush (`/rush`)
+
+Espace pour lancer une partie. La vitesse augmente au fil de la partie.
 
 | Touche | Action |
 |---|---|
@@ -31,7 +40,6 @@ Tape `/rush` pour ouvrir ou fermer le panneau, puis Espace pour lancer une parti
 | ↓ / S | glisser |
 | P | pause |
 | R | recommencer |
-| Échap | fermer le panneau |
 
 - Train rouge `▛█▜` : change de voie.
 - Barrière orange `╤═╤` : saute.
@@ -39,4 +47,18 @@ Tape `/rush` pour ouvrir ou fermer le panneau, puis Espace pour lancer une parti
 - Pièce `◆` : +10 points.
 - Sauter une barrière ou glisser sous une poutre : +25 points.
 
-Si les touches ne répondent pas, clique sur le panneau (ou `ctrl+x tab`) pour lui donner le clavier.
+## Beat Lanes (`/beat`)
+
+Des flèches descendent dans 4 voies : tape la bonne touche quand une flèche passe sur la ligne. Espace pour lancer, mettre en pause ou reprendre.
+
+| Touche | Voie |
+|---|---|
+| D ou ← | `◄` |
+| F ou ↓ | `▼` |
+| J ou ↑ | `▲` |
+| K ou → | `►` |
+
+- **PARFAIT** (≤ 45 ms) : 300 points, **BIEN** (≤ 90 ms) : 200, **OK** (≤ 150 ms) : 100.
+- Le combo multiplie les points : ×2 à partir de 10 notes d'affilée, jusqu'à ×4.
+- Une note ratée enlève 8 de vie, une note touchée en rend 2. Partie finie quand la vie est vide.
+- Le tempo monte de 100 à 170 BPM. Pas de son : le rythme est visuel.

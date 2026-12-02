@@ -1,0 +1,6 @@
+{
+  "name": "beat-lanes",
+  "version": "0.1.0",
+  "description": "Mini jeu de rythme à 4 voies, jouable dans un panneau (/beat pour l'afficher ou le masquer)",
+  "types": "./types/index.d.ts"
+}

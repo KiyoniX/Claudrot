@@ -1,5 +1,9 @@
 {
-  "name": "claude-surfers",
+  "name": "claudrot",
   "owner": { "name": "KiyoniX" },
-  "plugins": [{ "name": "rail-rush", "source": "./" }]
+  "description": "Mini-jeux jouables dans un panneau de Claude Code",
+  "plugins": [
+    { "name": "rail-rush", "source": "./plugins/rail-rush", "description": "Runner sans fin à 3 voies (/rush)" },
+    { "name": "beat-lanes", "source": "./plugins/beat-lanes", "description": "Jeu de rythme à 4 voies (/beat)" }
+  ]
 }
