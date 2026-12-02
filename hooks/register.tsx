@@ -214,35 +214,35 @@ export const register: Register = on => {
 
     const cell = (row: number, lane: number) => {
       if (row === P && lane === g.lane) {
-        if (g.status === 'dead') return <Text color="#ff5555" bold>{'  ✖✖✖  '}</Text>
-        if (g.jump > 0) return <Text color="#ffd866" bold>{' \\(o)/ '}</Text>
-        if (g.duck > 0) return <Text color="#ffd866" bold>{'  _o_  '}</Text>
+        if (g.status === 'dead') return <Text mono color="#ff5555" bold>{'  ✖✖✖  '}</Text>
+        if (g.jump > 0) return <Text mono color="#ffd866" bold>{' \\(o)/ '}</Text>
+        if (g.duck > 0) return <Text mono color="#ffd866" bold>{'  _o_  '}</Text>
 
-        return <Text color="#ffd866" bold>{'  ˚O˚  '}</Text>
+        return <Text mono color="#ffd866" bold>{'  ˚O˚  '}</Text>
       }
       const o = g.obs.find(x => x.lane === lane && covers(x, row))
       if (o?.kind === 'wall') {
         const face = row === Math.floor(o.y) ? '▙▄▄▄▄▄▟' : row === top(o) ? '▛▀▀▀▀▀▜' : '█ ▣ ▣ █'
 
-        return <Text color="#ff6b6b">{face}</Text>
+        return <Text mono color="#ff6b6b">{face}</Text>
       }
-      if (o?.kind === 'low') return <Text color="#ffa94d">{'╤═╤═╤═╤'}</Text>
-      if (o?.kind === 'high') return <Text color="#74c0fc">{'▀▀▀▀▀▀▀'}</Text>
-      if (o?.kind === 'coin') return <Text color="#ffe066" bold>{'   ◆   '}</Text>
+      if (o?.kind === 'low') return <Text mono color="#ffa94d">{'╤═╤═╤═╤'}</Text>
+      if (o?.kind === 'high') return <Text mono color="#74c0fc">{'▀▀▀▀▀▀▀'}</Text>
+      if (o?.kind === 'coin') return <Text mono color="#ffe066" bold>{'   ◆   '}</Text>
       const tie = (row - Math.floor(g.dist)) % 3 === 0
 
-      return <Text dimColor>{tie ? '  ─ ─  ' : '       '}</Text>
+      return <Text mono dimColor>{tie ? '  ─ ─  ' : '       '}</Text>
     }
 
     const rows = Array.from({ length: H }, (_, row) => (
       <Box key={`r${row}`} flexDirection="row">
-        <Text dimColor>│</Text>
+        <Text mono dimColor>│</Text>
         {cell(row, 0)}
-        <Text dimColor>│</Text>
+        <Text mono dimColor>│</Text>
         {cell(row, 1)}
-        <Text dimColor>│</Text>
+        <Text mono dimColor>│</Text>
         {cell(row, 2)}
-        <Text dimColor>│</Text>
+        <Text mono dimColor>│</Text>
       </Box>
     ))
 
@@ -259,15 +259,15 @@ export const register: Register = on => {
 
     return (
       <Box flexDirection="column">
-        <Text>
-          <Text bold>Score {scoreOf(g)}</Text>
-          <Text dimColor>{'  '}◆ {g.coins}  record {Math.max(g.best, g.status === 'dead' ? g.score : 0)}</Text>
+        <Text mono>
+          <Text mono bold>Score {scoreOf(g)}</Text>
+          <Text mono dimColor>{'  '}◆ {g.coins}  record {Math.max(g.best, g.status === 'dead' ? g.score : 0)}</Text>
         </Text>
         {rows}
-        <Text dimColor>{'└' + '─'.repeat(LANE_W) + '┴' + '─'.repeat(LANE_W) + '┴' + '─'.repeat(LANE_W) + '┘'}</Text>
-        <Text color={g.status === 'dead' ? '#ff6b6b' : g.status === 'run' && g.flash > 0 ? '#69db7c' : undefined} bold={g.status !== 'run' || g.flash > 0}>{banner}</Text>
-        <Text dimColor>←→/QD voie · ↑/Z saut · ↓/S glisse · P pause</Text>
-        <Text dimColor>▛█▜ train : change de voie · ╤═╤ barrière : saute · ▀▀▀ poutre : glisse · esquive = +{DODGE_BONUS}</Text>
+        <Text mono dimColor>{'└' + '─'.repeat(LANE_W) + '┴' + '─'.repeat(LANE_W) + '┴' + '─'.repeat(LANE_W) + '┘'}</Text>
+        <Text mono color={g.status === 'dead' ? '#ff6b6b' : g.status === 'run' && g.flash > 0 ? '#69db7c' : undefined} bold={g.status !== 'run' || g.flash > 0}>{banner}</Text>
+        <Text mono dimColor>←→/QD voie · ↑/Z saut · ↓/S glisse · P pause</Text>
+        <Text mono dimColor>▛█▜ train : change de voie · ╤═╤ barrière : saute · ▀▀▀ poutre : glisse · esquive = +{DODGE_BONUS}</Text>
       </Box>
     )
   })
