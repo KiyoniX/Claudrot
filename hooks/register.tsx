@@ -10,6 +10,8 @@ const P = 11 // the runner's row
 const LANE_W = 7
 const TICK_MS = 80
 const ACT_TICKS = 6 // how long a jump or a slide lasts
+const DODGE_BONUS = 25 // points for jumping a barrier or sliding under a beam
+const FLASH_TICKS = 8
 
 const fresh = (best = 0): Game => ({
   status: 'ready',
@@ -20,20 +22,22 @@ const fresh = (best = 0): Game => ({
   dist: 0,
   score: 0,
   coins: 0,
+  bonus: 0,
+  flash: 0,
   best,
   nextSpawn: 6,
   obs: [],
 })
 
 const game = atom({ plugin: 'rail-rush', key: 'game' } as const, fresh(), {
-  shape: 'game-1',
+  shape: 'game-2',
 })
 
 const speedOf = (g: Game) => Math.min(1, 0.45 + g.tick / 1500)
 const top = (o: Obstacle) => Math.floor(o.y) - (o.kind === 'wall' ? 2 : 0)
 const covers = (o: Obstacle, row: number) =>
   row <= Math.floor(o.y) && row >= top(o)
-const scoreOf = (g: Game) => Math.floor(g.dist) + g.coins * 10
+const scoreOf = (g: Game) => Math.floor(g.dist) + g.coins * 10 + g.bonus
 
 const die = (g: Game): Game => ({
   ...g,
@@ -72,14 +76,23 @@ const step = (g: Game): Game => {
     dist: g.dist + speed,
     jump: Math.max(0, g.jump - 1),
     duck: Math.max(0, g.duck - 1),
+    flash: Math.max(0, g.flash - 1),
   }
   let coins = g.coins
+  let bonus = g.bonus
+  let flash = next.flash
   for (const o of obs) {
     if (o.lane !== g.lane || !covers(o, P)) continue
     if (o.kind === 'coin') coins += 1
     else if (o.kind === 'wall') return die({ ...next, obs })
     else if (o.kind === 'low' && g.jump === 0) return die({ ...next, obs })
     else if (o.kind === 'high' && g.duck === 0) return die({ ...next, obs })
+    else if (!o.dodged) {
+      // cleared a barrier or a beam: paid once per obstacle
+      o.dodged = true
+      bonus += DODGE_BONUS
+      flash = FLASH_TICKS
+    }
   }
   obs = obs.filter(o => !(o.kind === 'coin' && o.lane === g.lane && covers(o, P)))
   let nextSpawn = g.nextSpawn
@@ -88,7 +101,7 @@ const step = (g: Game): Game => {
     const gap = Math.max(4, 7 - next.dist / 400)
     nextSpawn = next.dist + gap + Math.random() * 3
   }
-  next = { ...next, obs, coins, nextSpawn }
+  next = { ...next, obs, coins, bonus, flash, nextSpawn }
 
   return { ...next, score: scoreOf(next) }
 }
@@ -240,7 +253,9 @@ export const register: Register = on => {
           ? 'Pause : Espace pour reprendre'
           : g.status === 'dead'
             ? `Perdu ! Score ${g.score}. Espace : rejouer`
-            : `vitesse ${Math.round(speedOf(g) * 100)} %`
+            : g.flash > 0
+              ? `+${DODGE_BONUS} ! Bien esquivé`
+              : `vitesse ${Math.round(speedOf(g) * 100)} %`
 
     return (
       <Box flexDirection="column">
@@ -250,9 +265,9 @@ export const register: Register = on => {
         </Text>
         {rows}
         <Text dimColor>{'└' + '─'.repeat(LANE_W) + '┴' + '─'.repeat(LANE_W) + '┴' + '─'.repeat(LANE_W) + '┘'}</Text>
-        <Text color={g.status === 'dead' ? '#ff6b6b' : undefined} bold={g.status !== 'run'}>{banner}</Text>
+        <Text color={g.status === 'dead' ? '#ff6b6b' : g.status === 'run' && g.flash > 0 ? '#69db7c' : undefined} bold={g.status !== 'run' || g.flash > 0}>{banner}</Text>
         <Text dimColor>←→/QD voie · ↑/Z saut · ↓/S glisse · P pause</Text>
-        <Text dimColor>▛█▜ train : change de voie · ╤═╤ barrière : saute · ▀▀▀ poutre : glisse</Text>
+        <Text dimColor>▛█▜ train : change de voie · ╤═╤ barrière : saute · ▀▀▀ poutre : glisse · esquive = +{DODGE_BONUS}</Text>
       </Box>
     )
   })

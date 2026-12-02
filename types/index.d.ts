@@ -1,5 +1,5 @@
 export type Kind = 'wall' | 'low' | 'high' | 'coin'
-export type Obstacle = { lane: number; y: number; kind: Kind }
+export type Obstacle = { lane: number; y: number; kind: Kind; dodged?: boolean }
 export type Game = {
   status: 'ready' | 'run' | 'pause' | 'dead'
   lane: number
@@ -9,6 +9,8 @@ export type Game = {
   dist: number
   score: number
   coins: number
+  bonus: number
+  flash: number
   best: number
   nextSpawn: number
   obs: Obstacle[]

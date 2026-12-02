@@ -37,5 +37,6 @@ Tape `/rush` pour ouvrir ou fermer le panneau, puis Espace pour lancer une parti
 - Barrière orange `╤═╤` : saute.
 - Poutre bleue `▀▀▀` : glisse.
 - Pièce `◆` : +10 points.
+- Sauter une barrière ou glisser sous une poutre : +25 points.
 
 Si les touches ne répondent pas, clique sur le panneau (ou `ctrl+x tab`) pour lui donner le clavier.
